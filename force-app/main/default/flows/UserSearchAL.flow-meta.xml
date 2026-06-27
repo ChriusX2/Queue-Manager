@@ -59,7 +59,7 @@
         <queriedFields>Name</queriedFields>
         <queriedFields>FederationIdentifier</queriedFields>
     </recordLookups>
-    <runInMode>SystemModeWithoutSharing</runInMode>
+    <runInMode>DefaultMode</runInMode>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
