@@ -107,7 +107,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Screen1</targetReference>
+                <targetReference>AddUsersScreen</targetReference>
             </connector>
             <label>Users</label>
         </rules>
@@ -137,7 +137,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Remove_users_from_a_queue</targetReference>
+                <targetReference>RemoveUsersScreen</targetReference>
             </connector>
             <label>Remove from Queues</label>
         </rules>
@@ -150,7 +150,7 @@
         <label>Go through every selected Queue</label>
         <locationX>226</locationX>
         <locationY>782</locationY>
-        <collectionReference>QueuesList.selectedRows</collectionReference>
+        <collectionReference>QueueSelectorAdd.selectedQueueIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Add_the_group_ID_to_the_single_variable</targetReference>
@@ -179,7 +179,7 @@
         <label>User loops</label>
         <locationX>50</locationX>
         <locationY>566</locationY>
-        <collectionReference>ListOfUsersDataTable.selectedRows</collectionReference>
+        <collectionReference>UserSearchAdd.selectedUserIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>UserAssign</targetReference>
@@ -244,27 +244,6 @@
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>PermissionSetGroupComponent</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>GetQueues</name>
-        <label>GetQueues</label>
-        <locationX>490</locationX>
-        <locationY>134</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Choose_your_use_case</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Type</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Queue</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>Group</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <screens>
@@ -358,199 +337,11 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Remove_users_from_a_queue</name>
-        <label>Remove users from a queue</label>
-        <locationX>666</locationX>
-        <locationY>458</locationY>
-        <actions>
-            <name>Copy_1_of_UserSearchAL</name>
-            <actionName>UserSearchAL</actionName>
-            <actionType>flow</actionType>
-            <inputParameters>
-                <name>UserNameTxt</name>
-                <value>
-                    <elementReference>Enter_Name</elementReference>
-                </value>
-            </inputParameters>
-            <label>Copy 1 of UserSearchAL</label>
-            <nameSegment>UserSearchAL</nameSegment>
-            <versionSegment>1</versionSegment>
-        </actions>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Enter_Name_To_Remove_From_Queue</name>
-            <dataType>String</dataType>
-            <fieldText>Enter Name</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>FindUserToRemoveFromQueue</name>
-            <extensionName>flowruntime:actionButtonField</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Search</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isSuccess</name>
-                <value>
-                    <elementReference>Copy_1_of_UserSearchAL.IsSuccess</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>inProgress</name>
-                <value>
-                    <elementReference>Copy_1_of_UserSearchAL.InProgress</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>errorMessage</name>
-                <value>
-                    <elementReference>Copy_1_of_UserSearchAL.ErrorMessage</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>ListOfUsersToRemoveDataTable</name>
-            <dataTypeMappings>
-                <typeName>T</typeName>
-                <typeValue>User</typeValue>
-            </dataTypeMappings>
-            <extensionName>flowruntime:datatable</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Data Table</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>selectionMode</name>
-                <value>
-                    <stringValue>MULTI_SELECT</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>minRowSelection</name>
-                <value>
-                    <numberValue>0.0</numberValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isShowSearchBar</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>tableData</name>
-                <value>
-                    <elementReference>UserSearch.Results.OutputUsers</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>columns</name>
-                <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-c4a0&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Full Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;FederationIdentifier&quot;,&quot;guid&quot;:&quot;column-bbec&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;SAML Federation ID&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>QueuesListToRemoveFrom</name>
-            <dataTypeMappings>
-                <typeName>T</typeName>
-                <typeValue>Group</typeValue>
-            </dataTypeMappings>
-            <extensionName>flowruntime:datatable</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Queue list</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>selectionMode</name>
-                <value>
-                    <stringValue>MULTI_SELECT</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>minRowSelection</name>
-                <value>
-                    <numberValue>1.0</numberValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>shouldDisplayLabel</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>tableData</name>
-                <value>
-                    <elementReference>GetQueues</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>columns</name>
-                <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-dbe7&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Name&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isShowSearchBar</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <helpText>&lt;p&gt;Enter the name you are looking for and press search&lt;/p&gt;</helpText>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-        <triggers>
-            <eventName>flow__screenfieldclick</eventName>
-            <eventSource>FindUserToRemoveFromQueue</eventSource>
-            <handlers>
-                <screenActionName>Copy_1_of_UserSearchAL</screenActionName>
-            </handlers>
-        </triggers>
-    </screens>
-    <screens>
-        <name>Screen1</name>
-        <label>User Search</label>
+        <description>Screen for adding users to queues - uses shared userSearchAndSelect and queueSelector LWC components</description>
+        <name>AddUsersScreen</name>
+        <label>Add Users to Queues</label>
         <locationX>50</locationX>
         <locationY>458</locationY>
-        <actions>
-            <name>UserSearch</name>
-            <actionName>UserSearchAL</actionName>
-            <actionType>flow</actionType>
-            <inputParameters>
-                <name>UserNameTxt</name>
-                <value>
-                    <elementReference>Enter_Name</elementReference>
-                </value>
-            </inputParameters>
-            <label>UserSearchAL</label>
-            <nameSegment>UserSearchAL</nameSegment>
-            <versionSegment>1</versionSegment>
-        </actions>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -558,163 +349,69 @@
             <targetReference>User_loops</targetReference>
         </connector>
         <fields>
-            <name>Enter_Name</name>
-            <dataType>String</dataType>
-            <fieldText>Enter Name</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>FindUser</name>
-            <extensionName>flowruntime:actionButtonField</extensionName>
+            <name>UserSearchAdd</name>
+            <extensionName>c:userSearchAndSelect</extensionName>
             <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Search</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isSuccess</name>
-                <value>
-                    <elementReference>UserSearch.IsSuccess</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>inProgress</name>
-                <value>
-                    <elementReference>UserSearch.InProgress</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>errorMessage</name>
-                <value>
-                    <elementReference>UserSearch.ErrorMessage</elementReference>
-                </value>
-            </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
-            <name>ListOfUsersDataTable</name>
-            <dataTypeMappings>
-                <typeName>T</typeName>
-                <typeValue>User</typeValue>
-            </dataTypeMappings>
-            <extensionName>flowruntime:datatable</extensionName>
+            <name>QueueSelectorAdd</name>
+            <extensionName>c:queueSelector</extensionName>
             <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Data Table</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>selectionMode</name>
-                <value>
-                    <stringValue>MULTI_SELECT</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>minRowSelection</name>
-                <value>
-                    <numberValue>0.0</numberValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isShowSearchBar</name>
-                <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>tableData</name>
-                <value>
-                    <elementReference>UserSearch.Results.OutputUsers</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>columns</name>
-                <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-c4a0&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Full Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;FederationIdentifier&quot;,&quot;guid&quot;:&quot;column-bbec&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;SAML Federation ID&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>QueuesList</name>
-            <dataTypeMappings>
-                <typeName>T</typeName>
-                <typeValue>Group</typeValue>
-            </dataTypeMappings>
-            <extensionName>flowruntime:datatable</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Queue list</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>selectionMode</name>
-                <value>
-                    <stringValue>MULTI_SELECT</stringValue>
-                </value>
-            </inputParameters>
             <inputParameters>
                 <name>minRowSelection</name>
                 <value>
                     <numberValue>1.0</numberValue>
                 </value>
             </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <description>Screen for removing users from queues - uses shared userSearchAndSelect and queueSelector LWC components</description>
+        <name>RemoveUsersScreen</name>
+        <label>Remove Users from Queues</label>
+        <locationX>666</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>UserSearchRemove</name>
+            <extensionName>c:userSearchAndSelect</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>QueueSelectorRemove</name>
+            <extensionName>c:queueSelector</extensionName>
+            <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>shouldDisplayLabel</name>
+                <name>minRowSelection</name>
                 <value>
-                    <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>tableData</name>
-                <value>
-                    <elementReference>GetQueues</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>columns</name>
-                <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-dbe7&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Name&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>isShowSearchBar</name>
-                <value>
-                    <booleanValue>true</booleanValue>
+                    <numberValue>1.0</numberValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
-        <helpText>&lt;p&gt;Enter the name you are looking for and press search&lt;/p&gt;</helpText>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
-        <triggers>
-            <eventName>flow__screenfieldclick</eventName>
-            <eventSource>FindUser</eventSource>
-            <handlers>
-                <screenActionName>UserSearch</screenActionName>
-            </handlers>
-        </triggers>
     </screens>
     <start>
         <locationX>364</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>GetQueues</targetReference>
+            <targetReference>Choose_your_use_case</targetReference>
         </connector>
     </start>
     <status>Draft</status>
@@ -755,20 +452,5 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
-    </variables>
-    <variables>
-        <name>UserListTxtCollVar</name>
-        <dataType>String</dataType>
-        <isCollection>true</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>UserRecCollVar</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-        <objectType>User</objectType>
     </variables>
 </Flow>

@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>QueueManagerService</members>
+		<members>QueueManagerServiceTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
 		<members>UserSearch</members>
-		<members>UserSearchAL</members>
 		<name>Flow</name>
 	</types>
 	<types>
 		<members>UserSearch</members>
-		<members>UserSearchAL</members>
 		<name>FlowDefinition</name>
+	</types>
+	<types>
+		<members>queueSelector</members>
+		<members>userSearchAndSelect</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>62.0</version>
 </Package>

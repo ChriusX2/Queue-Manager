@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="User Search">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_small slds-m-bottom_small">
+                Enter the name you are looking for and press Search
+            </p>
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_3-of-4">
+                    <lightning-input
+                        label="Enter Name"
+                        value={searchTerm}
+                        onchange={handleSearchTermChange}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4 slds-align-bottom">
+                    <lightning-button
+                        label="Search"
+                        variant="brand"
+                        onclick={handleSearch}
+                        disabled={isLoading}
+                    ></lightning-button>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Searching..." size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small">{error}</div>
+            </template>
+
+            <template if:true={hasResults}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={users}
+                    columns={columns}
+                    onrowselection={handleRowSelection}
+                    show-row-number-column
+                    max-row-selection="200"
+                ></lightning-datatable>
+            </template>
+        </div>
+    </lightning-card>
+</template>

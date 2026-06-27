@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Queue List">
+        <div class="slds-p-around_medium">
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small">{error}</div>
+            </template>
+
+            <template if:true={hasQueues}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={queues}
+                    columns={columns}
+                    onrowselection={handleRowSelection}
+                    show-row-number-column
+                    max-row-selection="200"
+                ></lightning-datatable>
+            </template>
+
+            <template if:false={hasQueues}>
+                <template if:false={error}>
+                    <lightning-spinner alternative-text="Loading queues..." size="small"></lightning-spinner>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
