@@ -213,6 +213,12 @@
         <label>Create them!</label>
         <locationX>50</locationX>
         <locationY>1274</locationY>
+        <connector>
+            <targetReference>Success_Screen</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
         <inputReference>GroupMemberRecCollVar</inputReference>
     </recordCreates>
     <recordLookups>
@@ -224,6 +230,9 @@
         <connector>
             <targetReference>PSG_search</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>PermissionSetGroup</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -234,6 +243,9 @@
         <locationX>402</locationX>
         <locationY>974</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>PermissionSetGroupId</field>
@@ -255,6 +267,9 @@
         <connector>
             <targetReference>Choose_your_use_case</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Type</field>
@@ -709,6 +724,38 @@
                 <screenActionName>UserSearch</screenActionName>
             </handlers>
         </triggers>
+    </screens>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error</label>
+        <locationX>490</locationX>
+        <locationY>1400</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Error_Message_Display</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;An error occurred:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Please contact your system administrator if this issue persists.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Success_Screen</name>
+        <label>Success</label>
+        <locationX>50</locationX>
+        <locationY>1382</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Success_Message_Display</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 128, 0);&quot;&gt;Success!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Users have been successfully added to the selected queue(s).&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
     </screens>
     <start>
         <locationX>364</locationX>
