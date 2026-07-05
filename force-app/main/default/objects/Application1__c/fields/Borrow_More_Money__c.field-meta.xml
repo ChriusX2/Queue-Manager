@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Borrow_More_Money__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Whether the applicant wants to borrow more money as part of a remortgage.</description>
+    <externalId>false</externalId>
+    <label>Borrow more money as part of this mortgage?</label>
+    <type>Checkbox</type>
+</CustomField>

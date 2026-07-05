@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Same_Borrowers__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Whether the borrowers on the new mortgage are the same as the current mortgage.</description>
+    <externalId>false</externalId>
+    <label>Same borrowers as current mortgage?</label>
+    <type>Checkbox</type>
+</CustomField>
