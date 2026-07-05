@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applicant2_Universal_Credit_CSA__c</fullName>
+    <description>Applicant 2 annual Universal Credit, child maintenance or CSA payments.</description>
+    <externalId>false</externalId>
+    <label>Second applicant annual Universal Credit / child maintenance / CSA</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

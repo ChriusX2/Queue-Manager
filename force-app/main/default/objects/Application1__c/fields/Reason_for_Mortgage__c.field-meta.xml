@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_Mortgage__c</fullName>
+    <description>Reason the applicant is applying for a mortgage.</description>
+    <externalId>false</externalId>
+    <label>Reason for mortgage?</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+                <value>
+                    <fullName>Buying my first home</fullName>
+                    <default>false</default>
+                    <label>Buying my first home</label>
+                </value>
+                <value>
+                    <fullName>Moving home</fullName>
+                    <default>false</default>
+                    <label>Moving home</label>
+                </value>
+                <value>
+                    <fullName>Remortgaging to us</fullName>
+                    <default>false</default>
+                    <label>Remortgaging to us</label>
+                </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
